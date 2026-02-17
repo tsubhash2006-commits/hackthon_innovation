@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generative Air-Powered Agriculture System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f8f4;
+            padding: 20px;
+        }
+        h1 {
+            color: green;
+        }
+        textarea, input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+        button {
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e0ffe0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🌾 Generative Air-Powered Agriculture Query System</h1>
+
+<h3>Farmer Query</h3>
+<textarea id="query" placeholder="Enter your agriculture question"></textarea>
+
+<h3>Air-Powered Sensor Data</h3>
+<input type="number" id="airPressure" placeholder="Air Pressure (hPa)">
+<input type="number" id="humidity" placeholder="Humidity (%)">
+<input type="number" id="windSpeed" placeholder="Wind Speed (km/h)">
+
+<button onclick="submitQuery()">Get AI Advice</button>
+
+<div class="response">
+    <h3>AI Recommendation:</h3>
+    <p id="result"></p>
+</div>
+
+<script>
+async function submitQuery() {
+
+    const farmerQuery = document.getElementById("query").value;
+    const airPressure = document.getElementById("airPressure").value;
+    const humidity = document.getElementById("humidity").value;
+    const windSpeed = document.getElementById("windSpeed").value;
+
+    const response = await fetch("http://localhost:5000/api/query", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            farmerQuery,
+            sensorData: {
+                airPressure,
+                humidity,
+                windSpeed
+            }
+        })
+    });
+
+    const data = await response.json();
+    document.getElementById("result").innerText = data.aiResponse;
+}
+</script>
+
+</body>
+</html>
